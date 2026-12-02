@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f35">
+  <title>MANA PETA — Petualangan Skala Kelas 7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MANA PETA beranda"><span class="brand-mark">🧭</span><span>MANA <b>PETA</b><small>Petualangan Matematika</small></span></a>
+    <div class="top-actions"><span class="school">SMPN 2 PASREPAN</span><button class="sound-btn" id="soundToggle" aria-label="Suara">🔊</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="homeScreen">
+      <div class="hero-copy">
+        <p class="eyebrow">MISI PENJELAJAHAN • MATEMATIKA KELAS VII</p>
+        <h1>Temukan harta karun<br><em>di balik peta!</em></h1>
+        <p class="lead">Ikuti jejak petualangan di Kabupaten Pasuruan. Pecahkan tantangan skala, kumpulkan kunci, dan temukan kotak harta karun!</p>
+        <div class="hero-meta"><span>📍 5 lokasi petualangan</span><span>📐 3 jenis tantangan</span><span>🏆 1 harta karun</span></div>
+        <div class="start-row"><label class="sr-only" for="playerName">Nama penjelajah</label><input id="playerName" maxlength="18" placeholder="Nama penjelajah..." autocomplete="off"><button class="primary-btn" id="startBtn">MULAI PETUALANGAN <span>➜</span></button></div>
+        <p class="tiny">Belajar sambil bermain • Bisa dimainkan di HP dan komputer</p>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi peta dan peti harta karun">
+        <div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div>
+        <div class="map-paper"><span class="map-pin p1">📍</span><span class="map-pin p2">📍</span><span class="map-pin p3">📍</span><span class="dotted-path">〰　〰　〰</span><span class="map-x">✕</span></div>
+        <div class="treasure">🗝️<br>🧰</div>
+        <div class="guide">🧑🏽‍✈️<span>Untung Suropati<br><small>Pemandu petualangan</small></span></div>
+      </div>
+    </section>
+
+    <section class="game hidden" id="gameScreen">
+      <div class="game-heading"><div><p class="eyebrow">PETA PENJELAJAHAN</p><h2>Halo, <span id="greetingName">Penjelajah</span>!</h2><p class="muted">Selesaikan tantangan di setiap tempat untuk membuka jalan berikutnya.</p></div><div class="score-box"><span>⭐ SKOR</span><strong id="score">0</strong></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Perjalanan menuju harta karun</span><b id="progressText">0/5 lokasi</b></div><div class="progress-track"><div id="progressBar"></div></div></div>
+      <div class="map-layout">
+        <div class="map-panel">
+          <div class="map-title"><span>🗺️ PETA KABUPATEN PASURUAN</span><span class="map-legend">● belum dikunjungi　★ selesai</span></div>
+          <div class="route-map" id="routeMap">
+            <svg viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true"><path d="M95 320 C150 260 160 220 240 235 S330 130 390 155 S480 75 515 90" /></svg>
+            <div class="map-place place-0" data-place="0"><span class="place-icon">🏛️</span><b>Candi Jawi</b><small>Prigen</small></div>
+            <div class="map-place place-1" data-place="1"><span class="place-icon">🛕</span><b>Candi Gunung Gangsir</b><small>Beji</small></div>
+            <div class="map-place place-2" data-place="2"><span class="place-icon">🏞️</span><b>Ranu Grati</b><small>Grati</small></div>
+            <div class="map-place place-3" data-place="3"><span class="place-icon">🌳</span><b>Kebun Raya Purwodadi</b><small>Purwodadi</small></div>
+            <div class="map-place place-4" data-place="4"><span class="place-icon">💦</span><b>Air Terjun Kakek Bodo</b><small>Prigen</small></div>
+            <div class="compass">N<br>▲</div><div class="map-note">Peta permainan • tidak menunjukkan posisi geografis sebenarnya</div>
+          </div>
+          <div class="map-footer"><span>🧭 Pemandu: <b>Untung Suropati</b></span><span>🔑 <b id="keyCount">0</b>/5 kunci</span></div>
+        </div>
+        <aside class="mission-panel">
+          <div class="guide-card"><div class="guide-avatar">🧑🏽‍✈️</div><div><b>Untung Suropati</b><small>Tokoh sejarah Pasuruan</small></div></div>
+          <div id="missionContent"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="finish hidden" id="finishScreen">
+      <div class="confetti">✨ ⭐ ✨</div><div class="big-treasure">🧰</div>
+      <p class="eyebrow">MISI BERHASIL</p><h2>Harta karun ditemukan!</h2>
+      <p id="finishMessage">Hebat, Penjelajah! Kamu berhasil menaklukkan semua tantangan skala.</p>
+      <div class="final-score"><span>SKOR AKHIR</span><strong id="finalScore">0</strong><small>dari 500 poin</small></div>
+      <div class="certificate">🏅 <b>Penjelajah Peta Cilik</b><br><small>Ahli Skala • SMPN 2 Pasrepan</small></div>
+      <button class="primary-btn" id="restartBtn">MAIN LAGI ↻</button>
+    </section>
+  </main>
+  <footer>© 2026 MANA PETA • Media Pembelajaran Interaktif Matematika Kelas VII • SMPN 2 Pasrepan</footer>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
